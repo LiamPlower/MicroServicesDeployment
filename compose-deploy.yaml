@@ -10,7 +10,7 @@ services:
  - catalog_data:/app/data
 
  order:
- image: ghcr.io/username/cicd1-order-service:lab8
+ image: ghcr.io/liamplower/cicd1-order-service-lab1:lab8
  ports:
  - "8082:8082"
  environment:
