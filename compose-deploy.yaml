@@ -1,20 +1,22 @@
 services:
- catalog:
- image: ghcr.io/liamplower/cicd1-catalog-servicelab1:lab8
- ports:
- - "8081:8081"
- environment:
- SPRING_DATASOURCE_URL: "jdbc:h2:file:/app/data/catalogdb"
- SPRING_JPA_HIBERNATE_DDL_AUTO: update
- volumes:
- - catalog_data:/app/data
+  catalog:
+    image: ghcr.io/liamplower/cicd1-catalog-servicelab1:lab8
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:h2:file:/app/data/catalogdb"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    volumes:
+      - catalog_data:/app/data
 
- order:
- image: ghcr.io/liamplower/cicd1-order-service-lab1:lab8
- ports:
- - "8082:8082"
- environment:
- CATALOG_SERVICE_URL: "http://catalog:8081"
+  order:
+    image: ghcr.io/liamplower/cicd1-order-service-lab1:lab8
+    ports:
+      - "8082:8082"
+    environment:
+      CATALOG_SERVICE_URL: "http://catalog:8081"
+    depends_on:
+      - catalog
 
 volumes:
- catalog_data:
+  catalog_data:
