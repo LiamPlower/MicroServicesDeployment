@@ -1,6 +1,6 @@
 services:
  catalog:
- image: ghcr.io/username/cicd1-catalog-service:lab8
+ image: ghcr.io/liamplower/cicd1-order-service-lab1:lab8
  ports:
  - "8081:8081"
  environment:
